@@ -1,8 +1,4 @@
-# CI
-    Continuous Integration, 지속적 통합
-    자동화된 빌드와 테스트를 통해 통합 문제를 조기에 발견하고 해결
-
-## Travis CI
+# Travis CI
     YAML 파일을 통해 빌드 프로세스 설정
     테스트 자동화, 배포 자동화 기능 제공
 
@@ -64,3 +60,7 @@ More options > Settings
       on:
         # master 브랜치 변경사항이 푸시될 때만 배포 실행
         branch: master
+
+## CI
+    Continuous Integration, 지속적 통합
+    자동화된 빌드와 테스트를 통해 통합 문제를 조기에 발견하고 해결
