@@ -36,17 +36,17 @@ More options > Settings
     # 빌드 성공 후 실행되는 스크립트
     after_success:
       # Docker 이미지를 빌드
-      - docker build --no-cache -t yi5oyu/pricetaglist .
+      - docker build --no-cache -t <dockerhub_username>/<repository_name> .
       # Docker Hub 로그인
       - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
       # 빌드된 이미지 푸시
-      - docker push yi5oyu/pricetaglist
+      - docker push <dockerhub_username>/<repository_name>
     # 빌드 결과 통보받을 이메일 주소 지정
     notifications:
       email:
         recipients:
           - pricetaglist@gmail.com
-  
+
     # 배포 단계 직전에 실행되는 명령어
     before_deploy:
       # 배포 과정의 충돌을 방지
