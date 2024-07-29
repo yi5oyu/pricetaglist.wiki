@@ -1,1 +1,1 @@
-Welcome to the pricetaglist wiki!
+웹 사이트 제작에 사용된 기술 자세한 설명
