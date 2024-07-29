@@ -6,6 +6,15 @@
     YAML 파일을 통해 빌드 프로세스 설정
     테스트 자동화, 배포 자동화 기능 제공
 
+- 환경 변수 설정
+More options > Settings
+
+<img width="1012" alt="image" src="https://github.com/user-attachments/assets/526c63f4-07a9-4567-b27e-bb933325d7ee">
+
+<img width="1011" alt="image" src="https://github.com/user-attachments/assets/a3631be7-c33e-42d3-af33-4f04c35fd531">
+
+<img width="308" alt="image" src="https://github.com/user-attachments/assets/db548778-cf8f-4383-964f-f3366ab799b8">
+
 ### .travis.yml
     # 프로젝트 언어
     language: java
