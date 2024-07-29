@@ -45,7 +45,7 @@ More options > Settings
     notifications:
       email:
         recipients:
-          - pricetaglist@gmail.com
+          - <이메일주소>@gmail.com
 
     # 배포 단계 직전에 실행되는 명령어
     before_deploy:
