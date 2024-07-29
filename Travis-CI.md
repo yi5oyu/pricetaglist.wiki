@@ -64,7 +64,3 @@ More options > Settings
       on:
         # master 브랜치 변경사항이 푸시될 때만 배포 실행
         branch: master
-
-# CD
-    Continuous Delivery/Deployment, 지속적 배포
-    지속적인 서비스 제공 / 소프트웨어를 자동으로 배포
