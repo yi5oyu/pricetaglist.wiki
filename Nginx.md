@@ -43,5 +43,9 @@
 
 [> nginx.conf 파일](https://github.com/yi5oyu/Study/blob/main/WS/Nginx/nginx.conf)
 
-### **/conf.d/*.conf 파일**
- 
+### **.conf 파일**
+
+<img width="1280" alt="image" src="https://github.com/user-attachments/assets/ee2916bb-3fd1-42f9-baa2-e83260f1fd5e">
+<img width="640" alt="image" src="https://github.com/user-attachments/assets/b2a60e0c-08d6-46f9-a777-7574a161b539">
+
+[> .conf 파일 자세히 보기](https://github.com/yi5oyu/Study/blob/main/WS/Nginx/*.conf)
