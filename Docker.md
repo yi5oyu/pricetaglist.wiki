@@ -6,6 +6,10 @@
 코드, 런타임, 라이브러리, 환경 변수 등 애플리케이션 실행에 필요한 모든 요소 포함    
 모든 도커 환경에서 일관되게 실행될 수 있는 패키지   
     
+- Docker Hub
+Docker 이미지 저장소 서비스. 공유하고 관리
+Docker와 관련된 공식 이미지 제공
+
 ## Dockerfile
     # openjdk:17-jdk-alpine 이미지를 기반으로 새로운 이미지를 생성
     FROM openjdk:17-jdk-alpine
@@ -21,10 +25,6 @@
     ENTRYPOINT ["java","-jar","pricetaglist.jar"]
 
 [> Dockerfile 더보기](https://github.com/yi5oyu/Study/blob/main/Docker/DockerFile)
-
-## Docker Hub
-    Docker 이미지 저장소 서비스. 공유하고 관리
-    Docker와 관련된 공식 이미지 제공
 
 ## Docker Compose
     docker-compose.yml 파일을 사용해 다중 컨테이너 Docker 애플리케이션을 정의하고 관리
