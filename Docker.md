@@ -104,10 +104,15 @@ Docker와 관련된 공식 이미지 제공
       - app-network
         driver: bridge
 
-#### Dockerfile로 만들어진 Docker image로 두 개의 컨테이너를 실행하고 Nginx를 이용하여 로드밸런싱
+> Dockerfile로 만들어진 Docker image로 두 개의 컨테이너를 실행하고 Nginx를 이용하여 로드밸런싱
+
+#### docker-compose up 실행 결과
 <img width="1280" alt="image" src="https://github.com/user-attachments/assets/fde54f7b-6d6f-43c3-b695-d4550d1dea98">
 
+[> Docker Compose 더보기](https://github.com/yi5oyu/Study/tree/main/Docker/docker-compose) 
 
+> *.conf 파일과 docker-compose.yml은 같은 폴더에 있어야함    
+> 매핑: ./pricetaglist.conf:/etc/nginx/conf.d/pricetaglist.conf    
+<img width="1280" alt="image" src="https://github.com/user-attachments/assets/4397b2e2-0f9c-48aa-bba9-22601256d132">
 
-[> Docker Compose 더보기](https://github.com/yi5oyu/Study/tree/main/Docker/docker-compose)     
 [> Nginx](https://github.com/yi5oyu/pricetaglist/wiki/Nginx)
