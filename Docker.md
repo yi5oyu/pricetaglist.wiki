@@ -20,9 +20,89 @@
     # 컨테이너 시작 시 자동으로 실행
     ENTRYPOINT ["java","-jar","pricetaglist.jar"]
 
-[Dockerfile 자세한 설명보기](https://github.com/yi5oyu/Study/blob/main/Docker/DockerFile)
+[> Dockerfile 더보기](https://github.com/yi5oyu/Study/blob/main/Docker/DockerFile)
 
 ## Docker Hub
     Docker 이미지 저장소 서비스. 공유하고 관리
     Docker와 관련된 공식 이미지 제공
 
+## Docker Compose
+    docker-compose.yml 파일을 사용해 다중 컨테이너 Docker 애플리케이션을 정의하고 관리
+    단일 명령으로 여러 컨테이너를 관리
+
+### docker-compose.yml
+
+    # 
+    version: '3.9'
+
+    # 서비스 정의(app1, app2, nginx)
+    services:
+      # Dockerfile로 만들어진 이미지를 Docker-hub에서 불러옴
+      app1:
+        image: <dockerhub_username>/<repository_name>:<tag_name>
+        container_name: app1
+        # 환경 변수 설정
+        environment:
+          # 시간대 설정(서울)
+          - TZ=Asia/Seoul
+          # 서버 이름 지정
+          - SERVER_NAME=p1
+          # DB 설정
+          - DB_URL=jdbc:mysql://<RDS 엔드 포인트>:3306/<DB 스키마>
+          - DB_USERNAME=<ID>
+          - DB_PASSWORD=<PW>
+        # 호스트와 컨테이너 간의 포트를 매핑
+        ports:
+          # 호스트의 8888 포트를 컨테이너의 8888 포트에 매핑
+          - "8888:8888"
+        # 네트워크 연결
+        networks:
+          - app-network
+        # 배포 설정
+        deploy: 
+          # 업데이트시 새 컨테이너 먼저 시작한 후 기존 컨테이너 중지
+          update_config:
+            order: start-first
+      app2:
+        image: <dockerhub_username>/<repository_name>:<tag_name>
+        container_name: app2
+        environment:
+          - TZ=Asia/Seoul
+          - SERVER_NAME=p2
+          - DB_URL=jdbc:mysql://<RDS 엔드 포인트>:3306/<DB 스키마>
+          - DB_USERNAME=<ID>
+          - DB_PASSWORD=<PW>
+        ports:
+          - "8889:8888"
+        networks:
+          - app-network
+        deploy:
+         update_config:
+           order: start-first
+      # Docker-hub에서 nginx 공식 이미지 불러옴
+      nginx:
+        image: nginx:latest
+        container_name: nginx
+        ports:
+          - "80:80"
+          - "443:443"
+        # 볼륨 매핑(호스트와 컨테이너)
+        volumes:
+          # docker-compose.yml 파일과 같은 폴더에 있는 *.conf 파일 매핑
+          - ./pricetaglist.conf:/etc/nginx/conf.d/pricetaglist.conf
+          # Let's Encrypt SSL 인증서 및 관련 파일 매핑(호스트의 SSL 인증서를 Nginx 컨테이너가 사용)
+          - /etc/letsencrypt:/etc/letsencrypt
+        # app1,2 시작된 후 nginx 시작(종료는 역순)
+        depends_on:
+          - app1
+          - app2
+        networks:
+          - app-network
+
+    # 모든 서비스가 같은 네트워크
+    networks:
+      - app-network
+        driver: bridge
+
+[> Docker Compose 더보기](https://github.com/yi5oyu/Study/tree/main/Docker/docker-compose)
+[> Nginx]()
