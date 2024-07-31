@@ -6,9 +6,9 @@
 코드, 런타임, 라이브러리, 환경 변수 등 애플리케이션 실행에 필요한 모든 요소 포함    
 모든 도커 환경에서 일관되게 실행될 수 있는 패키지   
     
-- Docker Hub
-Docker 이미지 저장소 서비스. 공유하고 관리
-Docker와 관련된 공식 이미지 제공
+- Docker Hub    
+Docker 이미지 저장소 서비스. 공유하고 관리     
+Docker와 관련된 공식 이미지 제공    
 
 ## Dockerfile
     # openjdk:17-jdk-alpine 이미지를 기반으로 새로운 이미지를 생성
@@ -90,7 +90,7 @@ Docker와 관련된 공식 이미지 제공
         volumes:
           # docker-compose.yml 파일과 같은 폴더에 있는 *.conf 파일 매핑
           - ./pricetaglist.conf:/etc/nginx/conf.d/pricetaglist.conf
-          # Let's Encrypt SSL 인증서 및 관련 파일 매핑(호스트의 SSL 인증서를 Nginx 컨테이너가 사용)
+          # Let's Encrypt SSL 인증서 및 관련 파일 매핑
           - /etc/letsencrypt:/etc/letsencrypt
         # app1,2 시작된 후 nginx 시작(종료는 역순)
         depends_on:
@@ -103,6 +103,8 @@ Docker와 관련된 공식 이미지 제공
     networks:
       - app-network
         driver: bridge
+
+#### Dockerfile로 만들어진 Docker image로 두 개의 컨테이너를 실행하고 Nginx를 이용하여 로드밸런싱
 
 [> Docker Compose 더보기](https://github.com/yi5oyu/Study/tree/main/Docker/docker-compose)     
 [> Nginx](https://github.com/yi5oyu/pricetaglist/wiki/Nginx)
