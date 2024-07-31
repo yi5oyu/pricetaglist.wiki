@@ -106,7 +106,8 @@ Docker와 관련된 공식 이미지 제공
 
 > Dockerfile로 만들어진 Docker image로 두 개의 컨테이너를 실행하고 Nginx를 이용하여 로드밸런싱
 
-#### docker-compose up 실행 결과
+#### 실행 결과
+ - docker-compose up    
 <img width="1280" alt="image" src="https://github.com/user-attachments/assets/fde54f7b-6d6f-43c3-b695-d4550d1dea98">
 
 [> Docker Compose 더보기](https://github.com/yi5oyu/Study/tree/main/Docker/docker-compose) 
