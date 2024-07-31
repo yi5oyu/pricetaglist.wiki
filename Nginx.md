@@ -51,4 +51,4 @@
 
 [> .conf 파일 자세히 보기](https://github.com/yi5oyu/Study/blob/main/WS/Nginx/*.conf)
 
-**.conf 파일이 include 지시문에 의해 nginx.conf 파일에 삽입됨**
+> *.conf 파일이 include 지시문에 의해 nginx.conf 파일에 삽입됨
