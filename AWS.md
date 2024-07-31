@@ -2,6 +2,7 @@
 
 # 접속(PowerShell)
 
+<img width="640" alt="image" src="https://github.com/user-attachments/assets/93df4d26-0097-43ae-9cc2-bd43db0310f7">
 
 # 보안그룹
 
@@ -39,11 +40,11 @@
 
 ### 프리티어에서 정책 변경으로인해 IPv4 주소를 두개 이상 사용시 과금됨 
 
-<img width="640" alt="image" src="https://github.com/user-attachments/assets/bb9ceb80-0125-4b90-95bc-a3bb9808d8ae">   
+<img width="960" alt="image" src="https://github.com/user-attachments/assets/bb9ceb80-0125-4b90-95bc-a3bb9808d8ae">   
 
  - EC2와 RDS를 사용하는 경우 RDS의 DB인스턴스 IP주소 사용하지 않게 함
 
-<img width="640" alt="image" src="https://github.com/user-attachments/assets/ff2a64ab-7d2a-42c7-87d0-c52295fb6572">    
+<img width="960" alt="image" src="https://github.com/user-attachments/assets/ff2a64ab-7d2a-42c7-87d0-c52295fb6572">    
 
  - EC2 내부에서 RDS에 연결할 수 있음
 > pem 키 필요
