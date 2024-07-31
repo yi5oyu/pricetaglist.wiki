@@ -1,12 +1,13 @@
+# Nginx
     고성능 웹 서버, 리버스 프록시, 로드 밸런싱 등..
 
-#### WS(Web Server)
+### WS(Web Server)
     정적 콘텐츠(HTML, CSS, JavaScript, 이미지 등)
 
-#### 리버스 프록시(Reverse Proxy)
+### 리버스 프록시(Reverse Proxy)
     클라이언트 요청을 백엔드 서버로 전달
 
-#### 로드 밸런싱(Load Balancing)
+### 로드 밸런싱(Load Balancing)
     네트워크 트래픽을 여러 서버에 효율적으로 분산
     다양한 로드 밸런싱 알고리즘 지원 
 [> 로드 밸런싱 전략](https://github.com/yi5oyu/Study/blob/main/WS/Nginx/Load%20Balancing/%EC%A0%84%EB%9E%B5)
@@ -49,3 +50,5 @@
 <img width="640" alt="image" src="https://github.com/user-attachments/assets/b2a60e0c-08d6-46f9-a777-7574a161b539">
 
 [> .conf 파일 자세히 보기](https://github.com/yi5oyu/Study/blob/main/WS/Nginx/*.conf)
+
+**.conf 파일이 include 지시문에 의해 nginx.conf 파일에 삽입됨**
