@@ -3,6 +3,9 @@
     자동화된 빌드와 테스트를 통해 통합 문제를 조기에 발견하고 해결
 
 ## Travis CI
+<details>
+<summary>Travis를 이용한 설정</summary>
+
     YAML 파일을 통해 빌드 프로세스 설정
     테스트 자동화, 배포 자동화 기능 제공
 
@@ -65,4 +68,74 @@ More options > Settings
         # master 브랜치 변경사항이 푸시될 때만 배포 실행
         branch: master
 
+</details>
+
 ## Git Actions
+    YAML 파일을 통해 빌드 프로세스 설정
+    테스트 자동화, 배포 자동화 기능 제공
+
+- 환경 변수 설정
+Settings > Secrets and Variables > Actions > New repository secret
+
+<img width="360" alt="image" src="https://github.com/user-attachments/assets/b8c2949a-961a-43c8-8a39-36dbee5398b7">
+<img width="960" alt="image" src="https://github.com/user-attachments/assets/1ada64a3-8195-40d4-b22d-b88bb4a2612c">
+
+### ci.yml
+
+- 파일 위치
+ Repository > Actions > set up a workflow yourself > .github/workflows/.yml
+
+    name: CI
+
+    on:
+      push:
+        branches:
+          - master
+      pull_request:
+
+    jobs:
+      build:
+        runs-on: ubuntu-latest
+        # 단계별 실행
+        steps:
+          # 코드 확인
+          - name: Checkout code
+            uses: actions/checkout@v3
+          # JDK 17 설정
+          - name: Set up JDK 17
+            uses: actions/setup-java@v3
+            with:
+              distribution: 'temurin'
+              java-version: '17'
+          # 실행 권한
+          - name: Grant execute permission for gradlew
+            run: chmod +x gradlew
+          # 캐시 Gradle (빌드 속도 향상)
+          - name: Cache Gradle packages
+            uses: actions/cache@v3
+            with:
+              path: |
+                ~/.gradle/caches
+                ~/.gradle/wrapper
+              key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+              restore-keys: |
+                ${{ runner.os }}-gradle-
+          # 빌드
+          - name: Build with Gradle
+            run: ./gradlew clean build
+          # Docker 확장 기능(Buildx)
+          - name: Set up Docker Buildx
+            uses: docker/setup-buildx-action@v2
+          # 도커 허브 로그인
+          - name: Login to Docker Hub
+            uses: docker/login-action@v2
+            with:
+              username: ${{ secrets.DOCKER_USERNAME }}
+              password: ${{ secrets.DOCKER_PASSWORD }}
+          # 도커 빌드 푸시
+          - name: Build and Push Docker image
+            uses: docker/build-push-action@v4
+            with:
+              context: .
+              push: true
+              tags: ${{ secrets.DOCKER_USERNAME }}/${{ secrets.REPOSITORY_NAME }}
