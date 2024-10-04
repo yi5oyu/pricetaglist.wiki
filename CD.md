@@ -89,5 +89,12 @@
 
 ## Git Actions
 
+    Continuous Deployment/Delivery, 지속적 배포/전달
+    새로운 기능과 수정 사항을 빠르고 안정적으로 배포
+    소프트웨어가 항상 배포 가능한 상태인지 확인. 릴리스 프로세스 자동화
+
 ### cd.yml
+
+- 파일 위치   
+Repository > Actions > set up a workflow yourself > .github/workflows/.yml  
 [> cd.yml 바로가기](https://github.com/yi5oyu/pricetaglist/blob/master/.github/workflows/cd.yml)
