@@ -65,3 +65,4 @@ More options > Settings
         # master 브랜치 변경사항이 푸시될 때만 배포 실행
         branch: master
 
+## Git Actions
