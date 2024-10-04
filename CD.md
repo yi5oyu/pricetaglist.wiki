@@ -1,4 +1,9 @@
-# 배포 스크립트
+# CD
+
+<details>
+<summary>배포 스크립트</summary>
+## 배포 스크립트
+
 
     # Bash 쉘을 사용하여 실행
     #!/bin/bash
@@ -79,3 +84,9 @@
 `xargs`: 파이프라인으로 전달된 입력을 받아 명령어의 인자로 전달
 \
 `<<EOF ~ EOF`: 이 블록 내의 명령을 원격 시스템에서 실행
+
+</details>
+
+## cd.yml
+
+[> cd.yml 바로가기](https://github.com/yi5oyu/pricetaglist/blob/master/.github/workflows/cd.yml)
