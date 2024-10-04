@@ -9,7 +9,7 @@
     YAML 파일을 통해 빌드 프로세스 설정
     테스트 자동화, 배포 자동화 기능 제공
 
-- 환경 변수 설정
+- 환경 변수 설정   
 More options > Settings
 
 <img width="1012" alt="image" src="https://github.com/user-attachments/assets/526c63f4-07a9-4567-b27e-bb933325d7ee">
@@ -74,7 +74,7 @@ More options > Settings
     YAML 파일을 통해 빌드 프로세스 설정
     테스트 자동화, 배포 자동화 기능 제공
 
-- 환경 변수 설정
+- 환경 변수 설정   
 Settings > Secrets and Variables > Actions > New repository secret
 
 <img width="360" alt="image" src="https://github.com/user-attachments/assets/b8c2949a-961a-43c8-8a39-36dbee5398b7">
@@ -82,7 +82,7 @@ Settings > Secrets and Variables > Actions > New repository secret
 
 ### ci.yml
 
-- 파일 위치
+- 파일 위치   
  Repository > Actions > set up a workflow yourself > .github/workflows/.yml
 
 [> ci.yml 바로가기](https://github.com/yi5oyu/pricetaglist/blob/master/.github/workflows/ci.yml)
