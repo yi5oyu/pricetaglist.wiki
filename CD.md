@@ -87,6 +87,7 @@
 
 </details>
 
-## cd.yml
+## Git Actions
 
+### cd.yml
 [> cd.yml 바로가기](https://github.com/yi5oyu/pricetaglist/blob/master/.github/workflows/cd.yml)
